@@ -49,7 +49,7 @@ strong {
 }
 
 #sidebar.with-emulator-gabbro {
-    top: 252px;
+    top: 280px;
 }
 
 .header {
@@ -262,11 +262,10 @@ li.sidebar-folder {
 }
 
 #emulator-container.emulator-gabbro {
-    /* Keep the right-hand buttons inside the 285px sidebar. */
-    transform: scale(0.9);
-    transform-origin: top left;
-    left: 5px;
-    width: 300px;
+    /* Fit the 260px screen and its buttons inside the 285px sidebar at 1:1.
+       Don't scale this container: a transform blurs the canvas and traps the
+       settings popover beneath #sidebar. */
+    width: 285px;
     height: 280px;
     padding: 0;
     /* background-image: url('../img/pebbles/black-20mm-hole.png'); */
@@ -274,7 +273,7 @@ li.sidebar-folder {
     background-position: center;
 }
 #emulator-container.emulator-gabbro canvas {
-    left: 20px;
+    left: 9px;
     top: 10px;
     border-radius: 130px;
     border: 3px solid #555;
@@ -282,19 +281,24 @@ li.sidebar-folder {
 #emulator-container.emulator-gabbro .configure {
     right: 10px;
 }
+#emulator-container.emulator-gabbro .qemu-button {
+    /* Narrower than the default 35px so the buttons cover no more of the
+       touchscreen edge than they did before the screen moved left. */
+    width: 24px;
+}
 .emulator-gabbro .select.qemu-button {
-    left: 270px;
+    left: 261px;
     top: 120px;
 }
 .emulator-gabbro .down.qemu-button {
     -webkit-transform: rotate(30deg);
         -ms-transform: rotate(30deg);
             transform: rotate(30deg);
-    left: 256px;
+    left: 244px;
     top: 160px;
 }
 .emulator-gabbro .up.qemu-button {
-    left: 256px;
+    left: 244px;
     top: 40px;
     -webkit-transform: rotate(330deg);
         -ms-transform: rotate(330deg);
