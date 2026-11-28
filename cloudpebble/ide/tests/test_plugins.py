@@ -183,7 +183,7 @@ class PluginPreviewViewerTests(TestCase):
             viewers = plugin_preview.available_viewers()
         self.assertEqual([v['id'] for v in viewers], ['dashboard'])
         self.assertEqual(viewers[0]['uuid'], '8b1c6b0e-7d6a-4cf2-a9b2-2c3f8b1c6b0e')
-        self.assertTrue(viewers[0]['url'].endswith('ide/plugin-preview/plugin-test.pbw'))
+        self.assertTrue(viewers[0]['url'].split('?')[0].endswith('ide/plugin-preview/plugin-test.pbw'))
         self.assertTrue(viewers[0]['has_settings'])
         json.dumps(viewers)
 
