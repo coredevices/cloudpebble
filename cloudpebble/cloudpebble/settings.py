@@ -229,9 +229,12 @@ TEMPLATE_LOADERS = (
 #     'django.template.loaders.eggs.Loader',
 )
 
-# dj-static/Cling serves static files directly from STATIC_ROOT, no hashing needed
-# if not DEBUG:
-#     STATICFILES_STORAGE = 'django.contrib.staticfiles.storage.ManifestStaticFilesStorage'
+# dj-static/Cling serves static files from STATIC_ROOT under fixed names; the
+# staticfiles storage adds ?v=<content hash> so caches pick up changed files.
+STORAGES = {
+    'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
+    'staticfiles': {'BACKEND': 'cloudpebble.storage.VersionedStaticFilesStorage'},
+}
 
 
 MIDDLEWARE = (

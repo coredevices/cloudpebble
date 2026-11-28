@@ -58,8 +58,10 @@ CloudPebble.TSCompletions = new (function() {
         mInitialising = true;
         mFailed = false;
 
-        // Resolve the worker script URL relative to the typings URL
-        var workerScriptUrl = typingsUrl.replace('ts-typings/alloy-typings.json', 'js/ts-worker.js');
+        // The page passes its own versioned worker URL; fall back to one
+        // relative to the typings URL.
+        var workerScriptUrl = (typeof TS_WORKER_URL !== 'undefined') ? TS_WORKER_URL
+            : typingsUrl.split('?')[0].replace('ts-typings/alloy-typings.json', 'js/ts-worker.js');
 
         // Fetch the worker script asynchronously, then create a blob Worker
         var xhr = new XMLHttpRequest();
