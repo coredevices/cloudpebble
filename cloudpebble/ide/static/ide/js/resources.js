@@ -371,11 +371,12 @@ CloudPebble.Resources = (function() {
         var resource_ids = {};
         $.each(form.find('.resource-id-group-single'), function(index, value) {
             value = $(value);
-            var resource_id = value.find('.edit-resource-id:visible').val();
+            // Pick the field by kind, not :visible, which finds nothing while the pane is hidden.
+            var resource_id = value.find('.edit-resource-id' + (kind == 'font' ? '.font-only' : '.non-font-only')).val();
             var resource = {'id': resource_id};
 
             // Check the resource ID
-            if(resource_id === '' || !validate_resource_id(resource_id)) {
+            if(!resource_id || !validate_resource_id(resource_id)) {
                 throw new Error(gettext("Invalid resource identifier. Use only letters, numbers and underscores."));
             }
 

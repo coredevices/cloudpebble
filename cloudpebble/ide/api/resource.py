@@ -19,6 +19,8 @@ __author__ = 'katharine'
 def decode_resource_id_options(request):
     """ Extract resource ID options from a HTTP request, making sure the keys have the same names as the
     ResourceIdentifier object's fields. """
+    if not request.get('id'):
+        raise BadRequest(_("Invalid resource identifier. Use only letters, numbers and underscores."))
     return {
         # Resource ID
         'resource_id': request['id'],
