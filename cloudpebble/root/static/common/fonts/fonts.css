@@ -1,137 +1,144 @@
 /* ------------------- */
-/* FONTS --------------*/
+/* FONTS: Barlow, SIL Open Font License (OFL.txt) */
 /* ------------------- */
 
 @font-face {
-  font-family: 'PFD-Black';
-  src: url('/static/common/fonts/PFDinDisplayPro-Black.ttf') format('truetype');
+  font-family: 'Barlow-Black';
+  src: url('/static/common/fonts/Barlow-Black.woff2') format('woff2');
 }
 
 
 .font-black {
-    font-family: PFD-Black,'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-family: Barlow-Black,'Helvetica Neue', Helvetica, Arial, sans-serif;
     font-weight: normal;
     font-style: normal;
 }
 
 @font-face {
-  font-family: 'PFD-Bold';
-  src: url('/static/common/fonts/PFDinDisplayPro-Bold.ttf') format('truetype');
+  font-family: 'Barlow-Bold';
+  src: url('/static/common/fonts/Barlow-Bold.woff2') format('woff2');
+  font-weight: bold;
 }
 
 .font-bold {
-    font-family: PFD-Bold,'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-family: Barlow-Bold,'Helvetica Neue', Helvetica, Arial, sans-serif;
     font-weight: bold;
     font-style: normal;
 }
 
 @font-face {
-  font-family: 'PFD-Bold-Italic';
-  src: url('/static/common/fonts/PFDinDisplayPro-BoldItal.ttf') format('truetype');
+  font-family: 'Barlow-Bold-Italic';
+  src: url('/static/common/fonts/Barlow-BoldItalic.woff2') format('woff2');
+  font-weight: bold;
+  font-style: italic;
 }
 
 .font-bold-italic {
-    font-family: PFD-Bold-Italic,'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-family: Barlow-Bold-Italic,'Helvetica Neue', Helvetica, Arial, sans-serif;
     font-weight: bold;
     font-style: italic;
 }
 
 @font-face {
-  font-family: 'PFD-Italic';
-  src: url('/static/common/fonts/PFDinDisplayPro-Italic.ttf') format('truetype');
+  font-family: 'Barlow-Italic';
+  src: url('/static/common/fonts/Barlow-Italic.woff2') format('woff2');
+  font-style: italic;
 }
 
 .font-italic {
-    font-family: PFD-Italic,'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-family: Barlow-Italic,'Helvetica Neue', Helvetica, Arial, sans-serif;
     font-weight: normal;
     font-style: italic;
 }
 
 @font-face {
-  font-family: 'PFD-Light';
-  src: url('/static/common/fonts/PFDinDisplayPro-Light.ttf') format('truetype');
+  font-family: 'Barlow-Light';
+  src: url('/static/common/fonts/Barlow-Light.woff2') format('woff2');
 }
 
 .font-light {
-    font-family: PFD-Light,'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-family: Barlow-Light,'Helvetica Neue', Helvetica, Arial, sans-serif;
     font-weight: lighter;
     font-style: normal;
 }
 
 @font-face {
-  font-family: 'PFD-Light-Italic';
-  src: url('/static/common/fonts/PFDinDisplayPro-LightItal.ttf') format('truetype');
+  font-family: 'Barlow-Light-Italic';
+  src: url('/static/common/fonts/Barlow-LightItalic.woff2') format('woff2');
+  font-style: italic;
 }
 
 .font-light-italic {
-    font-family: PFD-Light-Italic,'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-family: Barlow-Light-Italic,'Helvetica Neue', Helvetica, Arial, sans-serif;
     font-weight: lighter;
     font-style: italic;
 }
 
 @font-face {
-  font-family: 'PFD-Medium';
-  src: url('/static/common/fonts/PFDinDisplayPro-Med.ttf') format('truetype');
+  font-family: 'Barlow-Medium';
+  src: url('/static/common/fonts/Barlow-Medium.woff2') format('woff2');
 }
 
 .font-medium {
-    font-family: PFD-Medium,'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-family: Barlow-Medium,'Helvetica Neue', Helvetica, Arial, sans-serif;
     font-weight: normal;
     font-style: normal;
 }
 
 @font-face {
-  font-family: 'PFD-Medium-Italic';
-  src: url('/static/common/fonts/PFDinDisplayPro-MedItal.ttf') format('truetype');
+  font-family: 'Barlow-Medium-Italic';
+  src: url('/static/common/fonts/Barlow-MediumItalic.woff2') format('woff2');
+  font-style: italic;
 }
 
 .font-medium-italic {
-    font-family: PFD-Medium-Italic,'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-family: Barlow-Medium-Italic,'Helvetica Neue', Helvetica, Arial, sans-serif;
     font-weight: normal;
     font-style: italic;
 }
 
 @font-face {
-  font-family: 'PFD-Regular';
-  src: url('/static/common/fonts/PFDinDisplayPro-Regular.woff') format('woff');
+  font-family: 'Barlow-Regular';
+  src: url('/static/common/fonts/Barlow-Regular.woff2') format('woff2');
 }
 
 .font-regular {
-    font-family: PFD-Regular,'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-family: Barlow-Regular,'Helvetica Neue', Helvetica, Arial, sans-serif;
     font-weight: normal;
     font-style: normal;
 }
 
 @font-face {
-  font-family: 'PFD-Thin';
-  src: url('/static/common/fonts/PFDinDisplayPro-Thin.ttf') format('truetype');
+  font-family: 'Barlow-Thin';
+  src: url('/static/common/fonts/Barlow-Thin.woff2') format('woff2');
 }
 
 .font-thin {
-    font-family: PFD-Thin,'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-family: Barlow-Thin,'Helvetica Neue', Helvetica, Arial, sans-serif;
     font-weight: lighter;
     font-style: normal;
 }
 
 
 @font-face {
-  font-family: 'PFD-Thin-Italic';
-  src: url('/static/common/fonts/PFDinDisplayPro-ThinItal.ttf') format('truetype');
+  font-family: 'Barlow-Thin-Italic';
+  src: url('/static/common/fonts/Barlow-ThinItalic.woff2') format('woff2');
+  font-style: italic;
 }
 
 .font-thin-italic {
-    font-family: PFD-Thin-Italic,'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-family: Barlow-Thin-Italic,'Helvetica Neue', Helvetica, Arial, sans-serif;
     font-weight: lighter;
     font-style: italic;
 }
 
 @font-face {
-  font-family: 'PFD-X-Thin';
-  src: url('/static/common/fonts/PFDinDisplayPro-XThin.ttf') format('truetype');
+  font-family: 'Barlow-X-Thin';
+  src: url('/static/common/fonts/Barlow-Thin.woff2') format('woff2');
 }
 
 .font-x-thin {
-    font-family: PFD-X-Thin,'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-family: Barlow-X-Thin,'Helvetica Neue', Helvetica, Arial, sans-serif;
     font-weight: lighter;
     font-style: normal;
 }

@@ -48,11 +48,11 @@
     margin: 0;
     padding-top: 16px;
     font-size: 38px;
-    font-family: PFD-Regular, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-family: Barlow-Regular, 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
 
 .github-options {
-    font-family: PFD-Regular, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-family: Barlow-Regular, 'Helvetica Neue', Helvetica, Arial, sans-serif;
     font-size: 22px;
     clear: both;
 }

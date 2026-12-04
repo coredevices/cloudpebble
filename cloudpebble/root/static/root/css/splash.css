@@ -11,7 +11,7 @@
 
 .hero-lead {
     font-size: 45px;
-    font-family: PFD-Regular;
+    font-family: Barlow-Regular;
     letter-spacing: 1px;
 }
 
@@ -26,7 +26,7 @@
     height: 65px;
     color: #333;
     line-height: 65px;
-    font-family: PFD-Regular, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-family: Barlow-Regular, 'Helvetica Neue', Helvetica, Arial, sans-serif;
     font-size: 28px;
     width: 345px;
     margin-top: 34px;
@@ -145,5 +145,5 @@
 
 .login p {
     font-size: 19px;
-    font-family: PFD-Light, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-family: Barlow-Light, 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }

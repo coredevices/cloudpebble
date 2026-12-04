@@ -32,7 +32,7 @@ strong {
     bottom: 0;
     overflow: auto;
     width: 250px;
-    font-family: PFD-Regular, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-family: Barlow-Regular, 'Helvetica Neue', Helvetica, Arial, sans-serif;
     font-size: large;
     padding-left: 40px;
 
@@ -699,13 +699,13 @@ table.kv-table .kv-remove {
 
 .build-stats label {
     color: #adadad;
-    font-family: PFD-Regular, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-family: Barlow-Regular, 'Helvetica Neue', Helvetica, Arial, sans-serif;
     text-transform: uppercase;
 }
 
 table.build-results .build-id {
     color: white;
-    font-family: PFD-Regular, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-family: Barlow-Regular, 'Helvetica Neue', Helvetica, Arial, sans-serif;
     padding-right: 30px;
 }
 
@@ -953,7 +953,7 @@ table.build-results tr.pending .build-state {
 .publish-pane .form-horizontal .control-group label {
     width: 150px;
     text-transform: uppercase;
-    font-family: PFD-Regular, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-family: Barlow-Regular, 'Helvetica Neue', Helvetica, Arial, sans-serif;
     color: #adadad;
 }
 
@@ -967,7 +967,7 @@ table.build-results tr.pending .build-state {
 
 .publish-pane h3 {
     text-transform: uppercase;
-    font-family: PFD-Regular, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-family: Barlow-Regular, 'Helvetica Neue', Helvetica, Arial, sans-serif;
     margin-left: 30px;
     margin-top: 20px;
     color: white;
@@ -975,7 +975,7 @@ table.build-results tr.pending .build-state {
 
 .publish-pane legend {
     text-transform: uppercase;
-    font-family: PFD-Regular, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-family: Barlow-Regular, 'Helvetica Neue', Helvetica, Arial, sans-serif;
     border-bottom: 1px solid #5a5a5a;
     color: #adadad;
     font-size: 16px;
@@ -1046,7 +1046,7 @@ table.build-results tr.pending .build-state {
     font-weight: bold;
     text-align: center;
     margin: 10px 0;
-    font-family: PFD-Bold, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-family: Barlow-Bold, 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
 
 /* Old stuff. */
@@ -1638,10 +1638,10 @@ label .text-icon {
 /* Project workspace: Pebble typography and colours with responsive tool layouts. */
 #main-pane { background: #333333; }
 #sidebar, #emulator-container, .project-container { background-color: #292929; }
-#sidebar { font: 18px/1.5 PFD-Regular, 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+#sidebar { font: 18px/1.5 Barlow-Regular, 'Helvetica Neue', Helvetica, Arial, sans-serif; }
 #sidebar a, #sidebar .project-name { text-transform: uppercase; font-family: inherit; }
 .settings-pane, .compilation-pane {
-    font: 14px/1.5 PFD-Regular, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font: 14px/1.5 Barlow-Regular, 'Helvetica Neue', Helvetica, Arial, sans-serif;
     color: #ffffff;
     padding: 4px 0 24px;
 }
@@ -1650,17 +1650,17 @@ label .text-icon {
     margin: 20px 24px; padding: 24px; background: #3d3d3d;
     border: 1px solid #4a4a4a; border-radius: 3px; box-shadow: none;
 }
-.settings-pane h3, .compilation-pane h3 { font: normal 26px/1.2 PFD-Bold, 'Helvetica Neue', Helvetica, Arial, sans-serif; text-transform: uppercase; margin: 0 0 18px; }
-.settings-pane h4, .compilation-pane h4 { font: normal 18px/1.4 PFD-Bold, 'Helvetica Neue', Helvetica, Arial, sans-serif; text-transform: uppercase; margin: 0; }
+.settings-pane h3, .compilation-pane h3 { font: normal 26px/1.2 Barlow-Bold, 'Helvetica Neue', Helvetica, Arial, sans-serif; text-transform: uppercase; margin: 0 0 18px; }
+.settings-pane h4, .compilation-pane h4 { font: normal 18px/1.4 Barlow-Bold, 'Helvetica Neue', Helvetica, Arial, sans-serif; text-transform: uppercase; margin: 0; }
 .settings-pane p, .compilation-pane p { font-family: inherit; line-height: 1.5; }
 .settings-pane .form-horizontal .control-group { padding: 0; margin: 0 0 20px; }
-.settings-pane .form-horizontal .control-group label { float: none; display: block; width: auto; text-align: left; text-transform: uppercase; font: normal 15px/1.5 PFD-Regular, 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #eeeeee; margin: 0 0 7px; }
+.settings-pane .form-horizontal .control-group label { float: none; display: block; width: auto; text-align: left; text-transform: uppercase; font: normal 15px/1.5 Barlow-Regular, 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #eeeeee; margin: 0 0 7px; }
 .settings-pane .form-horizontal .controls { margin-left: 0; }
-.settings-pane .help-block, .settings-pane .permissions-settings .help-block { margin: 7px 0 0; font: 12px/1.5 PFD-Regular, 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #bfbfbf; }
+.settings-pane .help-block, .settings-pane .permissions-settings .help-block { margin: 7px 0 0; font: 12px/1.5 Barlow-Regular, 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #bfbfbf; }
 .settings-pane input:not([type=checkbox]), .settings-pane select, .settings-pane textarea {
     box-sizing: border-box; width: 100%; max-width: 100%; height: auto; min-height: 38px;
     background: #292929; border: 1px solid #666666; border-radius: 3px; color: #f1f3f6;
-    padding: 9px 11px; font: 14px/1.4 PFD-Regular, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    padding: 9px 11px; font: 14px/1.4 Barlow-Regular, 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
 .settings-pane .permissions-settings textarea { font: 12px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; padding: 12px; resize: vertical; }
 .settings-pane input:focus, .settings-pane select:focus, .settings-pane textarea:focus { outline: 2px solid #ff4700; outline-offset: 2px; box-shadow: none; }
@@ -1673,9 +1673,9 @@ label .text-icon {
 .settings-pane .permissions-settings > .control-group:last-child { grid-column: 1 / -1; }
 .tool-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .tool-heading h3 { margin: 0; }
-.feature-badge { font: 11px/1.4 PFD-Regular, 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #dddddd; background: #292929; padding: 5px 9px; border-radius: 3px; white-space: nowrap; }
+.feature-badge { font: 11px/1.4 Barlow-Regular, 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #dddddd; background: #292929; padding: 5px 9px; border-radius: 3px; white-space: nowrap; }
 .settings-pane .btn, .compilation-pane .btn {
-    font: normal 15px/1.4 PFD-Regular, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font: normal 15px/1.4 Barlow-Regular, 'Helvetica Neue', Helvetica, Arial, sans-serif;
     text-transform: uppercase; padding: 9px 13px; border: 1px solid #777777; border-radius: 3px;
     color: #333333; background: #ffffff; box-shadow: none; text-shadow: none; min-height: 36px;
 }
@@ -1685,14 +1685,14 @@ label .text-icon {
 .compilation-pane .btn:disabled { background: #3d3d3d; border-color: #555555; color: #aaaaaa; opacity: 1; cursor: not-allowed; }
 .compilation-pane .nav-tabs { display: flex; margin: 0 0 20px; border: 0; background: #292929; border-radius: 3px; padding: 4px; }
 .compilation-pane .nav-tabs > li { width: 50%; margin: 0; }
-.compilation-pane .nav-tabs > li > a { font: normal 15px/1.5 PFD-Regular, 'Helvetica Neue', Helvetica, Arial, sans-serif; text-transform: uppercase; border: 0; border-radius: 3px; padding: 8px; color: #bfbfbf; background: transparent; }
+.compilation-pane .nav-tabs > li > a { font: normal 15px/1.5 Barlow-Regular, 'Helvetica Neue', Helvetica, Arial, sans-serif; text-transform: uppercase; border: 0; border-radius: 3px; padding: 8px; color: #bfbfbf; background: transparent; }
 .compilation-pane .nav-tabs > .active > a { background: #ff4700; color: #fff; }
 .compilation-pane .compilation-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
 .compilation-pane .compilation-buttons .btn { width: auto; margin: 0; flex: 1; }
 .compilation-pane .compilation-buttons.seven-buttons { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
 .compilation-pane .compilation-buttons.seven-buttons > div { width: auto; }
 .compilation-pane .compilation-buttons.seven-buttons .btn { width: 100%; padding: 9px 4px; }
-.compilation-pane .compilation-buttons .info { color: #bfbfbf; font: 11px/1.5 PFD-Regular, 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+.compilation-pane .compilation-buttons .info { color: #bfbfbf; font: 11px/1.5 Barlow-Regular, 'Helvetica Neue', Helvetica, Arial, sans-serif; }
 .compilation-pane hr { border: 0; border-top: 1px solid #555555; margin: 20px 0; }
 .compilation-pane #run-qemu > hr:first-child { display: none; }
 .compilation-pane .simulator-tools { box-sizing: border-box; width: 100%; margin: 0 0 20px; padding: 18px; background: #333333; border: 1px solid #555555; border-radius: 3px; }
@@ -1706,7 +1706,7 @@ label .text-icon {
 .plugin-tool-row .tool-description { margin-bottom: 0; }
 .simulator-tools .plugin-list { background: #292929; color: #dddddd; border: 0; padding: 14px; margin-top: 14px; font-size: 12px; }
 .compilation-pane .build-stats p { font-size: 13px; margin-bottom: 8px; }
-.compilation-pane .build-stats label { font: 12px/1.5 PFD-Regular, 'Helvetica Neue', Helvetica, Arial, sans-serif; text-transform: uppercase; color: #bfbfbf; min-width: 90px; display: inline-block; }
+.compilation-pane .build-stats label { font: 12px/1.5 Barlow-Regular, 'Helvetica Neue', Helvetica, Arial, sans-serif; text-transform: uppercase; color: #bfbfbf; min-width: 90px; display: inline-block; }
 .compilation-pane table { font-size: 13px; }
 @media (max-width: 1000px) {
     .settings-pane .permissions-settings { grid-template-columns: 1fr; }
@@ -1717,7 +1717,7 @@ label .text-icon {
 .settings-pane .form-horizontal .controls { margin: 0; }
 .settings-pane .form-horizontal > .well:first-child { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
 .settings-pane .form-horizontal > .well:first-child .control-group { margin: 0; }
-.settings-pane .form-horizontal .static { font: 14px/1.5 PFD-Regular, 'Helvetica Neue', Helvetica, Arial, sans-serif; min-height: 38px; display: flex; align-items: center; }
+.settings-pane .form-horizontal .static { font: 14px/1.5 Barlow-Regular, 'Helvetica Neue', Helvetica, Arial, sans-serif; min-height: 38px; display: flex; align-items: center; }
 .settings-pane .permissions-settings > p { color: #bfbfbf; font-size: 13px; }
 .settings-pane .permissions-settings .help-block { padding: 0; }
 .settings-pane .permissions-settings .field-model { order: 1; }
@@ -1749,8 +1749,8 @@ label .text-icon {
 
 /* Preview A: classic CloudPebble proportions. */
 .compilation-pane .well { border: 0; border-radius: 10px; padding: 25px 30px; }
-.compilation-pane h3 { font-family: PFD-Regular; font-weight: normal; font-size: 30px; }
-.compilation-pane h4 { font-family: PFD-Regular; font-weight: normal; font-size: 22px; }
+.compilation-pane h3 { font-family: Barlow-Regular; font-weight: normal; font-size: 30px; }
+.compilation-pane h4 { font-family: Barlow-Regular; font-weight: normal; font-size: 22px; }
 .compilation-pane .btn { border: 0; border-radius: 5px; font-size: 18px; color: #ff4700; }
 .compilation-pane .btn-primary, .compilation-pane .btn-affirmative { color: white; }
 .compilation-pane .nav-tabs { background: none; border-radius: 0; padding: 0; border-bottom: 2px solid #555; }
@@ -1781,7 +1781,7 @@ label .text-icon {
 .settings-pane .well, .settings-pane .form-actions {
     border: 0; border-radius: 10px; padding: 25px 30px;
 }
-.settings-pane h3 { font-family: PFD-Regular; font-weight: normal; font-size: 30px; }
+.settings-pane h3 { font-family: Barlow-Regular; font-weight: normal; font-size: 30px; }
 .settings-pane .form-horizontal .control-group label { font-size: 18px; }
 .settings-pane input:not([type=checkbox]), .settings-pane select {
     background-color: #fff; color: #333; border: 0; border-radius: 5px;
