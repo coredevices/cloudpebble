@@ -310,7 +310,9 @@ class SourceFile(TextFile):
             ('app', ['src/c', 'src']),
         ]),
         'pebblejs': {
-            'app': ['src/js'],
+            # Original CloudPebble exported Pebble.js sources to src/ (e.g. src/app.js);
+            # accept them on import. src/js stays first, so they're stored there.
+            'app': ['src/js', 'src'],
         },
         'simplyjs': {
             'app': ['src'],

@@ -371,3 +371,23 @@ class TestWipeExisting(CloudpebbleTestCase):
         project = Project.objects.get(pk=self.project_id)
         self.assertEqual(project.source_files.count(), 1,
                          "Original files should be preserved after failed import")
+
+    def test_import_legacy_pebblejs_src_root(self):
+        """ Old CloudPebble Pebble.js exports keep app.js directly in src/ """
+        bundle = build_bundle({
+            'src/app.js': 'var UI = require("ui");',
+            'appinfo.json': make_appinfo({'projectType': 'pebblejs'})
+        })
+        do_import_archive(self.project_id, bundle)
+        project = Project.objects.get(pk=self.project_id)
+        source = project.source_files.get(file_name='app.js', target='app')
+        self.assertEqual(source.project_path, 'src/js/app.js')
+
+    def test_import_pebblejs_src_js(self):
+        bundle = build_bundle({
+            'src/js/app.js': '',
+            'appinfo.json': make_appinfo({'projectType': 'pebblejs'})
+        })
+        do_import_archive(self.project_id, bundle)
+        project = Project.objects.get(pk=self.project_id)
+        self.assertEqual(project.source_files.filter(file_name='app.js', target='app').count(), 1)
