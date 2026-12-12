@@ -32,6 +32,7 @@ if os.environ['PLATFORM'] == 'basalt':
                 '-DPBL_SMARTSTRAP_POWER',
                 '-DPBL_MICROPHONE',
                 '-D_TIME_H_',
+                '-Dtime_t=long',
             ],
             'do_cache': True,
         }}
@@ -61,7 +62,9 @@ elif os.environ['PLATFORM'] == 'aplite':
                 '-DPBL_BW',
                 '-DPBL_RECT',
                 '-DPBL_SDK_3',
-                '-DPBL_COMPASS'
+                '-DPBL_COMPASS',
+                '-D_TIME_H_',
+                '-Dtime_t=long',
             ],
             'do_cache': True,
         }}
@@ -97,6 +100,7 @@ elif os.environ['PLATFORM'] == 'chalk':
                 '-DPBL_SMARTSTRAP_POWER',
                 '-DPBL_MICROPHONE',
                 '-D_TIME_H_',
+                '-Dtime_t=long',
             ],
             'do_cache': True,
         }}
@@ -131,6 +135,49 @@ elif os.environ['PLATFORM'] == 'diorite':
                 '-DPBL_SMARTSTRAP',
                 '-DPBL_MICROPHONE',
                 '-D_TIME_H_',
+                '-Dtime_t=long',
+            ],
+            'do_cache': True,
+        }}
+
+elif os.environ['PLATFORM'] == 'emery':
+    def FlagsForFile(filename, **kwargs):
+        return {{
+            'flags': [
+                '-std=c11',
+                '-x',
+                'c',
+                '-Wall',
+                '-Wextra',
+                '-Werror',
+                '-Wno-unused-parameter',
+                '-Wno-error=unused-function',
+                '-Wno-error=unused-variable',
+                '-I{sdk}/pebble/emery/include',
+                '-I{here}/build',
+                '-I{here}',
+                '-I{here}/build/src',
+                '-I{here}/src',
+                '-I{here}/libraries/include',
+                '-isystem',
+                '{stdlib}',
+                '-DRELEASE',
+                '-DPBL_PLATFORM_EMERY',
+                '-DPBL_COLOR',
+                '-DPBL_SDK_3',
+                '-DPBL_RECT',
+                '-DPBL_COMPASS',
+                '-DPBL_HEALTH',
+                '-DPBL_SMARTSTRAP',
+                '-DPBL_SMARTSTRAP_POWER',
+                '-DPBL_MICROPHONE',
+                '-DPBL_TOUCH',
+                '-DPBL_RGB_BACKLIGHT',
+                '-DPBL_SPEAKER',
+                '-DPBL_DISPLAY_WIDTH=200',
+                '-DPBL_DISPLAY_HEIGHT=228',
+                '-D_TIME_H_',
+                '-Dtime_t=long',
             ],
             'do_cache': True,
         }}
@@ -167,6 +214,7 @@ elif os.environ['PLATFORM'] == 'gabbro':
                 '-DPBL_SMARTSTRAP_POWER',
                 '-DPBL_MICROPHONE',
                 '-D_TIME_H_',
+                '-Dtime_t=long',
             ],
             'do_cache': True,
         }}
@@ -200,6 +248,7 @@ elif os.environ['PLATFORM'] == 'flint':
                 '-DPBL_SMARTSTRAP',
                 '-DPBL_MICROPHONE',
                 '-D_TIME_H_',
+                '-Dtime_t=long',
             ],
             'do_cache': True,
         }}

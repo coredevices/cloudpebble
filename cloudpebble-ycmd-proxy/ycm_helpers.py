@@ -67,7 +67,7 @@ def spinup(content):
             f.write(template.read().format(sdk=sdk_path, here=root_dir, stdlib=settings.STDLIB_INCLUDE_PATH))
 
     try:
-        for platform in ('aplite', 'basalt', 'chalk', 'diorite', 'gabbro', 'flint'):
+        for platform in ('aplite', 'basalt', 'chalk', 'diorite', 'emery', 'gabbro', 'flint'):
             if platform in platforms:
                 ycm = YCM(filesync, platform)
                 ycm.wait()
