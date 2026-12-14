@@ -249,16 +249,15 @@ CloudPebble.YCM = new (function() {
     };
 
     this.updateDependencies = function(dependencies) {
-        if(!mInitialised) {
-            if (mInitPromise) {
-                return mInitPromise.then(function() {
-                    return this.updateDependencies(dependencies);
-                }.bind(this));
+        // Wait for init once, then give up if it didn't work. A failed init still resolves
+        // mInitPromise, so retrying here would loop forever on microtasks and freeze the tab.
+        return Promise.resolve(mInitialised || mInitPromise).then(function() {
+            if (mInitialised) {
+                return ws_send('dependencies', {
+                    'dependencies': dependencies
+                });
             }
-        }
-        return ws_send('dependencies', {
-            'dependencies': dependencies
-        })
+        });
     };
 
     this.request = function(endpoint, editor, cursor) {
