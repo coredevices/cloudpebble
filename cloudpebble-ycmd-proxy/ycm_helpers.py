@@ -67,7 +67,7 @@ def spinup(content):
             f.write(template.read().format(sdk=sdk_path, here=root_dir, stdlib=settings.STDLIB_INCLUDE_PATH))
 
     try:
-        for platform in ('aplite', 'basalt', 'chalk', 'diorite', 'gabbro', 'flint'):
+        for platform in ('aplite', 'basalt', 'chalk', 'diorite', 'emery', 'gabbro', 'flint'):
             if platform in platforms:
                 ycm = YCM(filesync, platform)
                 ycm.wait()
@@ -119,6 +119,7 @@ def get_errors(ycms, data):
     if 'patches' in data:
         ycms.filesync.apply_patches(data['patches'])
     errors = {}
+    this_file = os.path.realpath(ycms.filesync.abs_path(data['file']))
     for platform, ycm in sorted(ycms.ycms.items(), reverse=True):
         result = ycm.parse(data['file'], data['line'], data['ch'])
         if result is None:
@@ -126,6 +127,12 @@ def get_errors(ycms, data):
         if 'exception' in result:
             continue
         for error in result:
+            # The editor marks location.line_num in the open file. Errors inside an included
+            # header would land on an unrelated line, so pin them to line 1, naming the header.
+            location = error['location']
+            if os.path.realpath(location.get('filepath') or this_file) != this_file:
+                error['text'] = '%s:%d: %s' % (os.path.basename(location['filepath']), location['line_num'], error['text'])
+                error['location'] = dict(location, filepath=this_file, line_num=1, column_num=1)
             error_key = (error['kind'], error['location']['line_num'], error['text'])
             if error_key in errors:
                 errors[error_key]['platforms'].append(platform)

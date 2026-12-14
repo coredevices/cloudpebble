@@ -30,9 +30,13 @@ RUN apt-get update && apt-get install -y \
 # Copy built ycmd from builder
 COPY --from=ycmd-builder /ycmd /ycmd
 
-# Grab the ARM toolchain (for stdlib headers used by completions)
-RUN curl -o /tmp/arm-cs-tools.tar https://cloudpebble-vagrant.s3.amazonaws.com/arm-cs-tools-stripped.tar && \
-  tar -xf /tmp/arm-cs-tools.tar -C / && rm /tmp/arm-cs-tools.tar
+# newlib headers from the SDK's own ARM toolchain (the C library the build compiles against).
+# Headers only, so one arch's tarball serves both.
+RUN mkdir -p /tmp/toolchain && \
+  curl -Lf "https://sdk.repebble.com/releases/$PEBBLE_SDK_VERSION/toolchain-linux-x86_64.tar.gz" | \
+  tar xz -C /tmp/toolchain --wildcards '*arm-none-eabi/arm-none-eabi/include/*' && \
+  mv "$(dirname "$(find /tmp/toolchain -path '*/arm-none-eabi/arm-none-eabi/include/stdlib.h')")" /newlib && \
+  rm -rf /tmp/toolchain && test -f /newlib/stdlib.h && test -f /newlib/locale.h
 
 # Node.js 24.x (for pebble npm dependencies)
 ENV NODE_VERSION=${NODE_VERSION} NPM_CONFIG_LOGLEVEL=info
@@ -64,8 +68,8 @@ RUN uv pip install --system -r /tmp/requirements.txt
 COPY . /code
 WORKDIR /code
 
-ENV PATH="$PATH:/arm-cs-tools/bin" YCMD_PEBBLE_SDK3=/sdk3/ \
-  YCMD_STDLIB=/arm-cs-tools/arm-none-eabi/include/ \
+ENV YCMD_PEBBLE_SDK3=/sdk3/ \
+  YCMD_STDLIB=/newlib/ \
   DEBUG=yes YCMD_PORT=80 YCMD_BINARY=/ycmd/ycmd/__main__.py \
   YCMD_DEFAULT_SETTINGS=/ycmd/ycmd/default_settings.json
 
