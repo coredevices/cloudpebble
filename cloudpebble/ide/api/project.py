@@ -8,6 +8,7 @@ import uuid as uuid_module
 from django.conf import settings
 from django.contrib.auth.decorators import login_required
 from django.db import transaction, IntegrityError
+from django.db.models import Prefetch
 from django.shortcuts import get_object_or_404
 from django.http import HttpResponse
 from django.views.decorators.http import require_safe, require_POST
@@ -15,7 +16,7 @@ from django.utils.translation import gettext as _
 
 from ide.models.build import BuildResult
 from ide.models.project import Project, TemplateProject, EnvironmentVariable
-from ide.models.files import SourceFile, ResourceFile, PublishedMedia
+from ide.models.files import SourceFile, ResourceFile, ResourceIdentifier, PublishedMedia
 from ide.tasks.archive import create_archive, do_import_archive
 from ide.tasks.build import run_compile
 from ide.tasks.gist import import_gist
@@ -414,7 +415,8 @@ def project_info(request, project_id):
     # ~140 queries (~17 s at the cluster's ~120 ms DB round trip).
     source_files = SourceFile.objects.filter(project=project).select_related('project').order_by('file_name')
     resources = (ResourceFile.objects.filter(project=project).order_by('file_name')
-                 .prefetch_related('identifiers', 'variants'))
+                 .prefetch_related(Prefetch('identifiers', queryset=ResourceIdentifier.objects.order_by('id')),
+                                   'variants'))
     return {
         'manifest_version': project.manifest_version,
         'uses_permissions': project.uses_permissions,

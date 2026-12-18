@@ -336,6 +336,7 @@ CloudPebble.Sidebar = (function() {
                         }
                         CloudPebble.Editor.Add(value);
                     });
+                    CloudPebble.Resources.Clear();
                     $.each(data.resources, function(index, value) {
                         CloudPebble.Resources.Add(value);
                     });

@@ -77,7 +77,8 @@ function makeCloudPebble() {
         },
         Resources: {
             Add: vi.fn(),
-            AddAlloyAsset: vi.fn()
+            AddAlloyAsset: vi.fn(),
+            Clear: vi.fn()
         },
         ProjectInfo: { type: 'native' },
         TargetNames: { app: 'App', pkjs: 'PKJS' }
