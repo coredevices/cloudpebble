@@ -218,12 +218,66 @@ CloudPebble.Resources = (function() {
             return $('<span>').text(identifier).html()
         }).join('<br>');
         CloudPebble.Sidebar.SetPopover('resource-' + resource.id, ngettext('Identifier', 'Identifiers', resource.identifiers.length), popover_content);
+        show_resource_numbers();
         // We need to update code completion so it can include these identifiers.
         // However, don't do this during initial setup; the server handle it for us.
         if(CloudPebble.Ready) {
             CloudPebble.YCM.updateResources(project_resources);
         }
     };
+
+    /**
+     * Numeric resource IDs as the SDK assigns them (Alloy loads resources by number, e.g.
+     * Poco.PebbleBitmap(1)): media order, which manifest.py makes resource creation order,
+     * one per identifier, two (_WHITE, _BLACK) per png-trans identifier.
+     * ponytail: numbering stops at the first platform-restricted identifier, because the SDK
+     * skips it on other platforms and every later number then differs per platform.
+     * Number per platform if people need it.
+     */
+    // The SDK's names for one identifier; update_resource already expands a lone png-trans one.
+    var sdk_names = function(resource, id) {
+        if (resource.kind === 'png-trans' && !/_(WHITE|BLACK)$/.test(id)) {
+            return [id + '_WHITE', id + '_BLACK'];
+        }
+        return [id];
+    };
+
+    var resource_numbers = function(resources) {
+        var numbers = {};
+        var n = 1;
+        var sorted = _.sortBy(_.values(resources), 'id');
+        for (var i = 0; i < sorted.length; i++) {
+            var extra = sorted[i].extra || {};
+            var identifiers = sorted[i].identifiers;
+            for (var j = 0; j < identifiers.length; j++) {
+                var id = identifiers[j];
+                var options = extra[id] || extra[id.replace(/_(WHITE|BLACK)$/, '')] || {};
+                if (options.target_platforms !== undefined && options.target_platforms !== null) {
+                    return numbers;
+                }
+                _.each(sdk_names(sorted[i], id), function(name) { numbers[name] = n++; });
+            }
+        }
+        return numbers;
+    };
+
+    // Alloy only: show each resource's number next to its name in the sidebar.
+    // Debounced: loading a project adds every resource in a row.
+    var show_resource_numbers = _.debounce(function() {
+        if (CloudPebble.ProjectInfo.type !== 'alloy') return;
+        var numbers = resource_numbers(project_resources);
+        _.each(project_resources, function(resource) {
+            var link = $('#sidebar-pane-resource-' + resource.id + ' > a');
+            link.find('.resource-number').remove();
+            var ids = _.filter(_.map(_.flatten(_.map(resource.identifiers, function(id) {
+                return sdk_names(resource, id);
+            })), function(name) { return numbers[name]; }));
+            if (ids.length) {
+                link.append($('<span class="resource-number muted">').text('#' + ids.join(', #'))
+                    .attr('title', interpolate(gettext('Resource number, e.g. new Poco.PebbleBitmap(%s)'), [ids[0]])));
+            }
+        });
+    }, 50);
 
     var PEBBLE_PPI = 175.2;
 
@@ -772,6 +826,7 @@ CloudPebble.Resources = (function() {
                         CloudPebble.Sidebar.DestroyActive();
                         delete project_resources[resource.file_name];
                         list_entry.remove();
+                        show_resource_numbers();
                         CloudPebble.Settings.RemoveResource(resource);
                     }).catch(function(error) {
                         alert(error);
@@ -1086,10 +1141,20 @@ CloudPebble.Resources = (function() {
         if (!prompt.length) {
             prompt = $(
                 '<div id="alloy-asset-upload-prompt" class="modal hide fade" tabindex="-1" role="dialog">' +
-                '  <div class="modal-header"><h3>' + gettext('Upload Asset') + '</h3></div>' +
+                '  <div class="modal-header"><h3>' + gettext('Add Resource') + '</h3></div>' +
                 '  <form class="form-horizontal">' +
                 '    <div class="modal-body">' +
                 '      <div class="alert alert-error hide"></div>' +
+                '      <div class="control-group">' +
+                '        <label class="control-label">' + gettext('Use as') + '</label>' +
+                '        <div class="controls">' +
+                '          <label class="radio"><input type="radio" name="alloy-upload-kind" value="resource"> ' +
+                                gettext('Pebble resource: an image or font to draw (Poco.PebbleBitmap), a menu icon, or C code') + '</label>' +
+                '          <label class="radio"><input type="radio" name="alloy-upload-kind" value="asset"> ' +
+                                gettext('Embedded JS asset: a file stored under src/embeddedjs') + '</label>' +
+                '        </div>' +
+                '      </div>' +
+                '      <div class="alloy-asset-fields">' +
                 '      <div class="control-group">' +
                 '        <label class="control-label">' + gettext('File') + '</label>' +
                 '        <div class="controls">' +
@@ -1109,10 +1174,10 @@ CloudPebble.Resources = (function() {
                 '          <input type="text" id="alloy-asset-name" readonly placeholder="' + gettext('(auto-filled from uploaded file)') + '">' +
                 '        </div>' +
                 '      </div>' +
+                '      </div>' +
                 '    </div>' +
                 '  </form>' +
                 '  <div class="modal-footer">' +
-                '    <a href="#" id="alloy-asset-pebble-resource-link" style="float: left; margin-top: 5px; font-size: 12px; color: #999;">' + gettext('Need a Pebble resource for C code or menu icon?') + '</a>' +
                 '    <button class="btn" data-dismiss="modal">' + gettext('Cancel') + '</button>' +
                 '    <button type="button" class="btn btn-primary" id="alloy-asset-upload-btn">' + gettext('Upload') + '</button>' +
                 '  </div>' +
@@ -1120,10 +1185,11 @@ CloudPebble.Resources = (function() {
             );
             $('body').append(prompt);
 
-            prompt.find('#alloy-asset-pebble-resource-link').click(function(e) {
-                e.preventDefault();
-                prompt.modal('hide');
-                create_new_resource();
+            prompt.find('input[name=alloy-upload-kind]').change(function() {
+                var is_asset = prompt.find('input[name=alloy-upload-kind]:checked').val() === 'asset';
+                prompt.find('.alloy-asset-fields').toggle(is_asset);
+                prompt.find('#alloy-asset-upload-btn').text(is_asset ? gettext('Upload') : gettext('Continue'));
+                prompt.find('.alert').hide();
             });
 
             prompt.find('#alloy-asset-file').change(function() {
@@ -1134,6 +1200,11 @@ CloudPebble.Resources = (function() {
             });
 
             prompt.find('#alloy-asset-upload-btn').click(function() {
+                if (prompt.find('input[name=alloy-upload-kind]:checked').val() !== 'asset') {
+                    prompt.modal('hide');
+                    create_new_resource();
+                    return;
+                }
                 var error = prompt.find('.alert');
                 var file_input = prompt.find('#alloy-asset-file')[0];
                 var prefix = prompt.find('#alloy-asset-prefix').val().trim();
@@ -1199,6 +1270,7 @@ CloudPebble.Resources = (function() {
         prompt.find('#alloy-asset-file').val('');
         prompt.find('#alloy-asset-name').val('');
         prompt.find('#alloy-asset-prefix').val('assets/');
+        prompt.find('input[name=alloy-upload-kind][value=resource]').prop('checked', true).change();
         prompt.modal('show');
     };
 
@@ -1224,6 +1296,11 @@ CloudPebble.Resources = (function() {
     return {
         Add: function(resource) {
             add_resource(resource);
+        },
+        ResourceNumbers: resource_numbers,
+        // Sidebar.Refresh re-adds everything; drop resources deleted or renamed upstream.
+        Clear: function() {
+            project_resources = {};
         },
         AddAlloyAsset: function(file) {
             add_alloy_asset(file);

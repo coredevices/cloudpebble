@@ -50,7 +50,7 @@ class ResourceFile(IdeModel):
         return self.variants.get(tags="")
 
     def get_identifiers(self):
-        return ResourceIdentifier.objects.filter(resource_file=self)
+        return ResourceIdentifier.objects.filter(resource_file=self).order_by('id')
 
     def copy_all_variants_to_dir(self, path):
         filename_parts = os.path.splitext(self.file_name)

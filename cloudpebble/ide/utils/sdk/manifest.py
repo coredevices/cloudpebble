@@ -137,7 +137,9 @@ def generate_resource_dict(project, resources):
 def generate_native_resource_dict(project, resources):
     resource_map = {"media": []}
     menu_icon_emitted = False
-    for resource in resources:
+    # Creation order, so numeric resource IDs (Alloy's Poco.PebbleBitmap(n)) stay stable
+    # and match the numbers the IDE shows (resources.js resource_numbers).
+    for resource in sorted(resources, key=lambda r: r.id):
         for resource_id in resource.get_identifiers():
             d = {
                 "type": resource.kind,
