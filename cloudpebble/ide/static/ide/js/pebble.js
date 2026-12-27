@@ -257,16 +257,7 @@ var SharedPebble = new (function() {
                 mPebble.on('close error', connectionError);
                 mPebble.on('open', function() {
                     if(self.isVirtual()) {
-                        var date = new Date();
-                        if((mConnectionType & ConnectionType.QemuAplite) != ConnectionType.QemuAplite) {
-                            // Set pebble timezone
-                            mPebble.set_time_utc(date.getTime());
-                            console.log("setting pebble clock to utc.");
-                        } else {
-                            // Set the clock to localtime.
-                            mPebble.set_time(date.getTime() - date.getTimezoneOffset() * 60000);
-                            console.log("setting pebble clock to localtime.");
-                        }
+                        mPebble.set_time_utc(Date.now());
                     }
                     mPebble.enable_app_logs();
                     did_connect = true;
