@@ -83,3 +83,16 @@ class TestLinkRepoReusesStaleHook(TestCase):
         live_hook.edit.assert_not_called()
         stale_hook.edit.assert_called_once()
         self.assertEqual(stale_hook.edit.call_args[0][1]['url'], url(self.project.pk, self.project.github_hook_uuid))
+
+    @mock.patch('ide.api.git.ide.git.check_repo_access', return_value=True)
+    @mock.patch('ide.api.git.ide.git.git_verify_tokens', return_value=True)
+    @mock.patch('ide.api.git.ide.git.get_github')
+    def test_hook_limit_is_a_clear_400(self, get_github, _verify, _access):
+        from github import GithubException
+        g_repo = get_github.return_value.get_repo.return_value
+        g_repo.get_hooks.return_value = [self.hook('https://elsewhere.example/hook')]
+        g_repo.create_hook.side_effect = GithubException(422, {'errors': [{'message': 'The "push" event cannot have more than 20 hooks'}]}, None)
+        response = self.client.post('/ide/project/%d/github/repo' % self.project.pk, {
+            'repo': 'github.com/someone/watchapp', 'branch': 'main', 'auto_pull': '1', 'auto_build': '0'})
+        self.assertEqual(response.status_code, 400)
+        self.assertIn('20 push webhooks', json.loads(response.content)['error'])

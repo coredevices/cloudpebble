@@ -10,6 +10,7 @@ from github import UnknownObjectException, GithubException
 import ide.git
 from ide.models.project import Project
 from ide.tasks.git import do_github_push, do_github_pull
+from utils.redis_helper import redis_client
 from utils.td_helper import send_td_event
 from utils.jsonview import json_view, BadRequest
 
@@ -73,7 +74,10 @@ def set_project_repo(request, project_id):
 
     # TODO: Validate the branch...give user option to create one?
 
-    with transaction.atomic():
+    # One link per repo at a time, released after commit: otherwise a concurrent link could see this
+    # request's new hook before its key is saved, take it for stale and repoint it.
+    with redis_client.lock('github_link:{}'.format(repo.lower()), timeout=60, blocking_timeout=30), \
+            transaction.atomic():
         if repo != project.github_repo:
             if project.github_hook_uuid:
                 try:
@@ -119,13 +123,16 @@ def set_project_repo(request, project_id):
             try:
                 stale_hook = find_stale_hook(g_repo)
                 if stale_hook is not None:
-                    stale_hook.edit('web', hook_config, events=['push'], active=True)
-                else:
+                    try:
+                        stale_hook.edit('web', hook_config, events=['push'], active=True)
+                    except UnknownObjectException:  # deleted on GitHub meanwhile
+                        stale_hook = None
+                if stale_hook is None:
                     g_repo.create_hook('web', hook_config, ['push'], True)
             except GithubException as e:
                 if e.status == 403:
                     raise BadRequest(_("GitHub denied creating the webhook needed for automatic pulls. Check that you have admin access to the repository and that the linked GitHub app can manage webhooks, or turn off automatic pulls to link the repository."))
-                if e.status == 422:
+                if e.status == 422 and 'more than 20 hooks' in str(e.data):
                     raise BadRequest(_("GitHub refused to add another webhook to this repository (it allows 20 push webhooks). Remove an unused webhook in the repository settings, or turn off automatic pulls to link the repository."))
                 raise
         elif not auto_pull:

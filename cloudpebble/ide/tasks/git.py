@@ -163,7 +163,7 @@ def github_push(user, commit_message, repo_name, project):
             logger.debug("New file: %s", repo_path)
         else:
             sha = next_tree[repo_path]._InputGitTreeElement__sha
-            expected_sha = git_sha(our_content)
+            expected_sha = git_sha(our_content, like=sha)
             if expected_sha != sha:
                 logger.debug("Updated file: %s", repo_path)
                 if isinstance(our_content, bytes):
@@ -185,7 +185,8 @@ def github_push(user, commit_message, repo_name, project):
             update_expected_paths(repo_path)
             if repo_path in next_tree:
                 content = variant.get_contents()
-                if git_sha(content) != next_tree[repo_path]._InputGitTreeElement__sha:
+                remote_sha = next_tree[repo_path]._InputGitTreeElement__sha
+                if git_sha(content, like=remote_sha) != remote_sha:
                     logger.debug("Changed resource: %s", repo_path)
                     has_changed = True
                     blob = repo.create_git_blob(base64.b64encode(content).decode('ascii'), 'base64')
@@ -205,17 +206,8 @@ def github_push(user, commit_message, repo_name, project):
     for path in next_tree.keys():
         if not (any(path.startswith(root+'/') for root in (src_root, resource_root, worker_src_root))):
             continue
-        if path in expected_paths:
-            continue
-        project_path = path[len(root):]  # root is "" or ends with "/"
-        if not project_path.startswith(project.resources_path + '/'):
-            # Keep files a pull would have skipped (e.g. an unsupported name): they were never
-            # in the project, so their absence doesn't mean the user deleted them.
-            try:
-                SourceFile.get_details_for_path(project.project_type, project_path)
-            except ValueError:
-                continue
-        paths_to_remove.append(path)
+        if path not in expected_paths and _project_could_hold(project, root, resource_root, path):
+            paths_to_remove.append(path)
     for path in paths_to_remove:
         del next_tree[path]
         logger.debug("Deleted file: %s", path)
@@ -317,6 +309,19 @@ def github_push(user, commit_message, repo_name, project):
     }, user=user)
 
     return False
+
+
+def _project_could_hold(project, root, resource_root, path):
+    """Whether a repo file missing from the project means the user deleted it. Files a pull
+    skips (e.g. an unsupported name) were never in the project, so a push must keep them."""
+    project_path = path[len(root):] if path.startswith(root) else path  # root is "" or ends with "/"
+    if path.startswith(resource_root + '/') or project_path.startswith(project.resources_path + '/'):
+        return True
+    try:
+        SourceFile.get_details_for_path(project.project_type, project_path)
+    except ValueError:
+        return False
+    return True
 
 
 def get_root_path(path):

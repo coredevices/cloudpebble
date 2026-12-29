@@ -181,6 +181,15 @@ class TestImportArchive(CloudpebbleTestCase):
         project = Project.objects.get(pk=self.project_id)
         self.assertEqual(sorted(project.source_files.values_list('file_name', flat=True)), ['main.c'])
 
+    def test_push_keeps_repo_files_a_pull_skips(self):
+        """ Files the import skipped aren't missing because the user deleted them """
+        from ide.tasks.git import _project_could_hold
+        project = Project.objects.get(pk=self.project_id)
+        self.assertFalse(_project_could_hold(project, 'app/', 'resources', 'app/src/c/my file.c'))
+        self.assertTrue(_project_could_hold(project, 'app/', 'resources', 'app/src/c/old.c'))
+        self.assertTrue(_project_could_hold(project, 'app/', 'resources', 'resources/images/old.png'))
+        self.assertTrue(_project_could_hold(project, '', 'resources', 'resources/images/my old.png'))
+
     def test_import_rocky(self):
         """ Check that json files are correctly imported """
         bundle = build_bundle({
