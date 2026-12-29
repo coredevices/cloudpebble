@@ -347,8 +347,19 @@ class SourceFile(TextFile):
     def get_details_for_path(cls, project_type, path):
         """
         Given a project type and a path to a source file, determine what the file's target should be and
-        what its name should be.
+        what its name should be. Raises ValueError for paths that can't be stored, so importers skip them.
         """
+        file_name, target = cls._get_details_for_path(project_type, path)
+        # Repos often hold files the importer picks up but the file_name field rejects (spaces, '@', '+'
+        # in screenshots or docs). Reject them here rather than failing the whole import on create().
+        try:
+            cls._meta.get_field('file_name').clean(file_name, None)
+        except ValidationError:
+            raise ValueError(_("Unsupported file name [%s]") % path)
+        return file_name, target
+
+    @classmethod
+    def _get_details_for_path(cls, project_type, path):
         path = cls._normalise_path(path)
         from ide.utils.permissions import validate_bundle_path
         try:

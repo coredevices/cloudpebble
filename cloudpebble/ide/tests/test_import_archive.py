@@ -169,6 +169,18 @@ class TestImportArchive(CloudpebbleTestCase):
         project = Project.objects.get(pk=self.project_id)
         self.assertEqual(project.source_files.filter(file_name='test.json').count(), 1)
 
+    def test_import_skips_unsupported_file_names(self):
+        """ A repo file whose name the project can't store is skipped, not fatal to the import """
+        bundle = build_bundle({
+            'src/main.c': '',
+            'screenshots/Screen Shot 1.png': '',
+            'docs/logo@2x.png': '',
+            'package.json': make_package()
+        })
+        do_import_archive(self.project_id, bundle)
+        project = Project.objects.get(pk=self.project_id)
+        self.assertEqual(sorted(project.source_files.values_list('file_name', flat=True)), ['main.c'])
+
     def test_import_rocky(self):
         """ Check that json files are correctly imported """
         bundle = build_bundle({

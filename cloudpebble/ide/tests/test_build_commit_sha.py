@@ -43,3 +43,14 @@ class BuildCommitShaTest(TestCase):
         project.refresh_from_db()
         build = BuildResult.objects.create(project=project)
         self.assertEqual(build.commit_sha, 'a' * 40 + '-dirty')
+
+    def test_sha256_commit_fits(self):
+        """Repos in git's SHA-256 object format have 64-char commit ids."""
+        sync = now() - datetime.timedelta(hours=1)
+        project = self._make_project(
+            github_repo='a/b', github_last_commit='b' * 64,
+            github_last_sync=sync)
+        Project.objects.filter(pk=project.pk).update(last_modified=now())
+        project.refresh_from_db()
+        build = BuildResult.objects.create(project=project)
+        self.assertEqual(build.commit_sha, 'b' * 64 + '-dirty')

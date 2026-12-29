@@ -49,8 +49,9 @@ class BuildResult(IdeModel):
     started = models.DateTimeField(auto_now_add=True, db_index=True)
     finished = models.DateTimeField(blank=True, null=True)
     # GitHub commit the project was synced to when the build started, with a
-    # "-dirty" suffix if the project was edited after that sync (40 + 6 chars).
-    commit_sha = models.CharField(max_length=46, blank=True, null=True)
+    # "-dirty" suffix if the project was edited after that sync (up to 64 + 6
+    # chars: repos in git's SHA-256 object format have 64-char commit ids).
+    commit_sha = models.CharField(max_length=70, blank=True, null=True)
 
     def save(self, *args, **kwargs):
         if self._state.adding and self.commit_sha is None and self.project_id:

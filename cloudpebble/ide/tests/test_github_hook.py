@@ -50,3 +50,36 @@ class TestLinkRepoWebhookDenied(TestCase):
         self.project.refresh_from_db()
         self.assertIsNone(self.project.github_repo)
         self.assertIsNone(self.project.github_hook_uuid)
+
+
+class TestLinkRepoReusesStaleHook(TestCase):
+    def setUp(self):
+        self.user = User.objects.create_user('reuse-test', 'reuse-test@example.com', 'pw')
+        self.project = Project.objects.create(owner=self.user, name='p')
+        self.live = Project.objects.create(owner=self.user, name='live', github_hook_uuid='abc123')
+        self.client.force_login(self.user)
+
+    @staticmethod
+    def hook(url):
+        h = mock.Mock(config={'url': url, 'content_type': 'form'})
+        h.name = 'web'
+        return h
+
+    @mock.patch('ide.api.git.ide.git.check_repo_access', return_value=True)
+    @mock.patch('ide.api.git.ide.git.git_verify_tokens', return_value=True)
+    @mock.patch('ide.api.git.ide.git.get_github')
+    def test_reuses_stale_hook_and_leaves_live_one(self, get_github, _verify, _access):
+        from django.conf import settings
+        url = lambda pk, key: settings.GITHUB_HOOK_TEMPLATE % {'project': pk, 'key': key}
+        live_hook = self.hook(url(self.live.pk, 'abc123'))
+        stale_hook = self.hook(url(self.project.pk, 'deadbeef'))  # from an earlier link
+        g_repo = get_github.return_value.get_repo.return_value
+        g_repo.get_hooks.return_value = [live_hook, stale_hook]
+        response = self.client.post('/ide/project/%d/github/repo' % self.project.pk, {
+            'repo': 'github.com/someone/watchapp', 'branch': 'main', 'auto_pull': '1', 'auto_build': '0'})
+        self.assertEqual(response.status_code, 200)
+        self.project.refresh_from_db()
+        g_repo.create_hook.assert_not_called()
+        live_hook.edit.assert_not_called()
+        stale_hook.edit.assert_called_once()
+        self.assertEqual(stale_hook.edit.call_args[0][1]['url'], url(self.project.pk, self.project.github_hook_uuid))

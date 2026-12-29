@@ -70,7 +70,7 @@ class Project(IdeModel):
     github_repo = models.CharField(max_length=100, blank=True, null=True)
     github_branch = models.CharField(max_length=100, blank=True, null=True)
     github_last_sync = models.DateTimeField(blank=True, null=True)
-    github_last_commit = models.CharField(max_length=40, blank=True, null=True)
+    github_last_commit = models.CharField(max_length=64, blank=True, null=True)  # SHA-1 (40) or SHA-256 (64)
     github_hook_uuid = models.CharField(max_length=36, blank=True, null=True)
     github_hook_build = models.BooleanField(default=False)
     github_hook_force = models.BooleanField(default=False)

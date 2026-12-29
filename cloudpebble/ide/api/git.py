@@ -1,3 +1,4 @@
+import re
 import uuid
 from django.conf import settings
 from django.contrib.auth.decorators import login_required
@@ -114,11 +115,18 @@ def set_project_repo(request, project_id):
             # Generate a new hook UUID
             project.github_hook_uuid = uuid.uuid4().hex
             # Set it up
+            hook_config = {'url': settings.GITHUB_HOOK_TEMPLATE % {'project': project.id, 'key': project.github_hook_uuid}, 'content_type': 'form'}
             try:
-                g_repo.create_hook('web', {'url': settings.GITHUB_HOOK_TEMPLATE % {'project': project.id, 'key': project.github_hook_uuid}, 'content_type': 'form'}, ['push'], True)
+                stale_hook = find_stale_hook(g_repo)
+                if stale_hook is not None:
+                    stale_hook.edit('web', hook_config, events=['push'], active=True)
+                else:
+                    g_repo.create_hook('web', hook_config, ['push'], True)
             except GithubException as e:
                 if e.status == 403:
                     raise BadRequest(_("GitHub denied creating the webhook needed for automatic pulls. Check that you have admin access to the repository and that the linked GitHub app can manage webhooks, or turn off automatic pulls to link the repository."))
+                if e.status == 422:
+                    raise BadRequest(_("GitHub refused to add another webhook to this repository (it allows 20 push webhooks). Remove an unused webhook in the repository settings, or turn off automatic pulls to link the repository."))
                 raise
         elif not auto_pull:
             if project.github_hook_uuid is not None:
@@ -171,6 +179,24 @@ def create_project_repo(request, project_id):
     }, request=request, project=project)
 
     return {"repo": repo.html_url, "branch": repo.default_branch}
+
+
+_HOOK_URL_RE = re.compile(r'/ide/project/(\d+)/github/push_hook\?key=([0-9a-f]+)$')
+
+
+def find_stale_hook(repo):
+    """Return one of this CloudPebble's push hooks on the repo that no project uses any more
+    (project deleted, unlinked or relinked), so linking reuses it instead of piling up hooks
+    until GitHub's limit of 20. Hooks of other live projects are never taken."""
+    base = settings.GITHUB_HOOK_TEMPLATE.split('/ide/project/', 1)[0]
+    for hook in repo.get_hooks():
+        url = (hook.config or {}).get('url') or ''
+        match = _HOOK_URL_RE.search(url)
+        if hook.name != 'web' or not url.startswith(base + '/ide/project/') or not match:
+            continue
+        if not Project.objects.filter(pk=int(match.group(1)), github_hook_uuid=match.group(2)).exists():
+            return hook
+    return None
 
 
 def remove_hooks(repo, s):
